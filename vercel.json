@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "ti_web/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb",
+        "runtime": "python3.9",  // تغيير من 3.5 إلى 3.9
+        "buildCommand": "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/staticfiles/$1"
+    },
+    {
+      "src": "/media/(.*)",
+      "dest": "/media/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "ti_web/wsgi.py"
+    }
+  ],
+  "env": {
+    "DJANGO_SETTINGS_MODULE": "ti_web.settings",
+    "PYTHONUNBUFFERED": "1",
+    "DISABLE_COLLECTSTATIC": "0",  // تغيير إلى 0 إذا كنت تريد جمع الملفات الثابتة
+    "ALLOWED_HOSTS": ".vercel.app,localhost,127.0.0.1"  // إضافة مهمة
+  }
+}

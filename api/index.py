@@ -1,0 +1,1 @@
+from ti_web.wsgi import application
